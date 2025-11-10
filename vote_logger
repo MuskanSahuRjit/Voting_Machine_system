@@ -1,0 +1,43 @@
+`timescale 1ns / 1ps
+
+module vote_logger(
+    input clock,
+    input reset,
+    input cand0_vote,
+    input cand1_vote,
+    input cand2_vote,
+    input cand3_vote,
+    output reg[7:0]cand0_rec,
+    output reg[7:0]cand1_rec,
+    output reg[7:0]cand2_rec,
+    output reg[7:0]cand3_rec
+   );
+   
+   
+   
+    always@(posedge clock)
+    begin
+    if(reset)
+    begin
+    cand0_rec <=0;
+    cand1_rec <=0;
+    cand2_rec<=0;
+    cand3_rec <=0;
+    end
+ else
+    begin 
+    if(cand0_vote)
+      cand0_rec<= cand0_rec + 1;
+    if(cand1_vote)
+       cand1_rec<= cand1_rec + 1;
+           
+   if(cand2_vote)
+       cand2_rec<= cand2_rec + 1;
+                
+   if(cand3_vote)
+       cand3_rec<= cand3_rec + 1;
+       
+       end
+  end     
+ 
+ endmodule
