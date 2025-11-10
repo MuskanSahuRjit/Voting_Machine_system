@@ -1,0 +1,61 @@
+`timescale 1ns / 1ps
+
+
+module modecontrol(
+    input clock,
+    input reset,
+    input mode,
+    input valid_vote_casted,
+    input[7:0]cand0_vote,
+    input[7:0]cand1_vote,
+    input[7:0]cand2_vote,
+    input[7:0]cand3_vote,
+    input cand0_button_press,
+    input cand1_button_press,
+    input cand2_button_press,
+    input cand3_button_press,
+
+    output reg[7:0]led
+
+    );
+    
+    reg [30:0]counter;
+    
+    always@(posedge clock)
+        begin
+            if(reset)
+            counter<=0;
+              else if( valid_vote_casted)
+                     counter <= counter +1;
+             else if(counter !=0 && counter < 100000000 )
+             
+           counter <= counter +1;
+           
+           else 
+             counter <=0;
+ end
+ 
+    always @(posedge clock)
+    begin
+        if(reset)
+         // led<=0;
+         led <=8'h00;
+          else
+          begin if(mode == 0 && counter >0)
+                  led <= 8'hFF;
+           else if(mode == 0 )
+             led <= 8'h00;
+          else if (mode == 1)
+          begin
+          if(cand0_button_press)
+            led <= cand0_vote;
+        else if(cand1_button_press)
+                  led <= cand1_vote;
+        else  if(cand2_button_press)
+                   led <= cand2_vote;   
+         else if(cand3_button_press)
+                    led <= cand3_vote;  
+        end  
+     end
+ end    
+endmodule
