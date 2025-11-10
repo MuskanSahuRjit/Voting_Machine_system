@@ -1,0 +1,121 @@
+`timescale 1ns / 1ps
+
+module VotingMachine(
+      input clock,
+      input reset,
+      input mode,
+      input button0,
+      input button1,
+      input button2,
+      input button3,
+      output wire[7:0]led
+
+    );
+    
+    wire valid_vote_0;
+    wire valid_vote_1;
+    wire valid_vote_2;
+    wire valid_vote_3;
+    wire[7:0]cand0_rec;
+    wire[7:0]cand1_rec;
+    wire[7:0]cand2_rec;
+    wire[7:0]cand3_rec;
+    wire anyValidvote;
+    wire valid_vote_casted;
+    assign valid_vote_casted = anyValidvote;
+
+    
+    assign anyValidvote = valid_vote_0|valid_vote_1|valid_vote_2|valid_vote_3;
+
+    
+    buttoncontrol BC0(
+    .clock(clock),
+    .reset(reset),
+    .button(button0),
+    .valid_vote(valid_vote_0));
+    
+     buttoncontrol BC1(
+       .clock(clock),
+       .reset(reset),
+       .button(button1),
+       .valid_vote(valid_vote_1));
+       
+        buttoncontrol BC2(
+          .clock(clock),
+          .reset(reset),
+          .button(button2),
+          .valid_vote(valid_vote_2));
+          
+          
+           buttoncontrol BC3(
+             .clock(clock),
+             .reset(reset),
+             .button(button3),
+             .valid_vote(valid_vote_3));
+             
+             
+ vote_logger VL (
+               .clock(clock),
+               .reset(reset),
+               .cand0_vote(valid_vote_0),
+               .cand1_vote(valid_vote_1),
+               .cand2_vote(valid_vote_2),
+               .cand3_vote(valid_vote_3),
+               .cand0_rec(cand0_rec),
+               .cand1_rec(cand1_rec),
+               .cand2_rec(cand2_rec),
+               .cand3_rec(cand3_rec)
+             );
+            
+             
+ 
+/* vote_logger(
+              .clock(clock),
+              . reset(reset),
+              .cand0_vote(valid_vote_0),
+              . cand1_vote(valid_vote_1),
+             .cand2_vote(valid_vote_2),
+              .cand3_vote(valid_vote_3),
+              .cand0_rec(cand0_rec),
+               .cand1_rec(cand1_rec),
+               .cand2_rec(cand2_rec),
+               .cand3_rec(cand3_rec)
+             );
+             
+ modecontrol(
+            .clock(clock),
+            .reset(reset),
+            .mode(mode),
+           .valid_vote_casted(valid_vote_casted),
+             .cand0_vote(cand0_rec),
+             .cand1_vote(cand1_rec),
+             .cand2_vote(cand2_rec),
+             .cand3_vote(cand3_rec),
+             .cand0_button_press(valid_vote_0),
+            .cand1_button_press(valid_vote_1),
+           .cand2_button_press(valid_vote_2),
+            .cand3_button_press(valid_vote_3),
+             .led(led)
+              
+             
+                 );*/
+                 
+                 
+   modecontrol MC (
+                   .clock(clock),
+                   .reset(reset),
+                   .mode(mode),
+                   .valid_vote_casted(valid_vote_casted),
+                   .cand0_vote(cand0_rec),
+                   .cand1_vote(cand1_rec),
+                   .cand2_vote(cand2_rec),
+                   .cand3_vote(cand3_rec),
+                   .cand0_button_press(valid_vote_0),
+                   .cand1_button_press(valid_vote_1),
+                   .cand2_button_press(valid_vote_2),
+                   .cand3_button_press(valid_vote_3),
+                   .led(led)
+                 );
+              
+                 
+endmodule
